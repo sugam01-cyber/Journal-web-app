@@ -1,3 +1,4 @@
+
 import psycopg2
 
 def get_db_connection():
@@ -20,12 +21,11 @@ def add_journal_entries(title,content):
     cur.close()
     conn.close()
 
-def fetch_journal_entries(journal_id):
+def fetch_journal_entries():
     conn=get_db_connection()
     cur=conn.cursor()
     cur.execute("SELECT id,title,content,created_at FROM journal_entries ORDER BY created_at DESC;")
     rows=cur.fetchall()
-    specific_row=cur.execute("SELECT id ,title,content,created_at FROM Journal_entries WHERE id=%s ;" ,(journal_id,),)
     conn.commit()
     cur.close()
     conn.close()
@@ -39,3 +39,12 @@ def delete_journal_entries(entry_number):
     cur.close()
     conn.close()
 
+def specific_journal_entry_fetching(journal_id):
+    conn=get_db_connection()
+    cur=conn.cursor()
+    specific_journal_entry=cur.execute("SELECT id,title,content,created_at FROM journal_entries WHERE id=%s ;",(journal_id,))
+    specific_data=cur.fetchone()
+    conn.commit()
+    cur.close()
+    conn.close()
+    return specific_data
