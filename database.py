@@ -1,19 +1,19 @@
 
 import psycopg2
 
-def get_db_connection():
+def get_db_connection():  #initializes connection function to postgres database
     return psycopg2.connect(host="127.0.0.1",port=5432,user="postgres",password="12345",database="first1")
 
 
-def init_db():
-    conn=get_db_connection()
+def init_db(): # creates journal entries table if it wasn't created already
+    conn=get_db_connection()  #saving function to variable to work on same sessions not multiple
     cur=conn.cursor()
     cur.execute("CREATE TABLE IF NOT EXISTS journal_entries(id SERIAL PRIMARY KEY,title VARCHAR(100),content TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);")
     conn.commit()
     cur.close()
     conn.close()
 
-def add_journal_entries(title,content):
+def add_journal_entries(title,content): #adds journal entries sent from user
     conn=get_db_connection()
     cur=conn.cursor()
     cur.execute("INSERT INTO journal_entries (title , content) VALUES(%s,%s);",(title,content))
@@ -21,7 +21,7 @@ def add_journal_entries(title,content):
     cur.close()
     conn.close()
 
-def fetch_journal_entries():
+def fetch_journal_entries():# gets all entries to present to user
     conn=get_db_connection()
     cur=conn.cursor()
     cur.execute("SELECT id,title,content,created_at FROM journal_entries ORDER BY created_at DESC;")
@@ -31,7 +31,7 @@ def fetch_journal_entries():
     conn.close()
     return rows
 
-def delete_journal_entries(entry_number):
+def delete_journal_entries(entry_number): #deletes selected entries
     conn=get_db_connection()
     cur=conn.cursor()
     cur.execute("DELETE FROM journal_entries WHERE id=%s ;",(entry_number,))
@@ -39,7 +39,7 @@ def delete_journal_entries(entry_number):
     cur.close()
     conn.close()
 
-def specific_journal_entry_fetching(journal_id):
+def specific_journal_entry_fetching(journal_id):# gets selected entries to present to user
     conn=get_db_connection()
     cur=conn.cursor()
     specific_journal_entry=cur.execute("SELECT id,title,content,created_at FROM journal_entries WHERE id=%s ;",(journal_id,))
