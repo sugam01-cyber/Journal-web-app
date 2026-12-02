@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Journal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>My Journal</h1>
+  <p class="subtitle">kept since 2026</p>
+
+  <hr>
+
+  <form method="post" action="/entries">
+    <label for="title">Title</label><br>
+    <input type="text" id="title" name="title" placeholder="a short title"><br><br>
+
+    <label for="body">Entry</label><br>
+    <textarea id="body" name="body" placeholder="write something..."></textarea><br><br>
+
+    <button type="submit">Save Entry</button>
+  </form>
+
+  <hr>
+
+  <div class="entry">
+    <h2>A quiet evening</h2>
+    <p class="entry-date">Nov 28, 2026</p>
+    <p>This is a sample entry. Your real entries from the database would show up here.</p>
+  </div>
+
+  <div class="entry">
+    <h2>First day back</h2>
+    <p class="entry-date">Nov 25, 2026</p>
+    <p>Another sample entry, just to show how two entries look stacked.</p>
+  </div>
+
+</body>
+</html>

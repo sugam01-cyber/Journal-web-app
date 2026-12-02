@@ -1,0 +1,80 @@
+body {
+  background-color: #f4f1ea;
+  color: #2b2b28;
+  font-family: 'Courier New', monospace;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  text-align: center;
+  color: #6b665c;
+  font-size: 14px;
+  margin-top: -10px;
+}
+
+hr {
+  border: none;
+  border-top: 1px dashed #c9c2b2;
+  margin: 30px 0;
+}
+
+label {
+  font-size: 13px;
+  color: #6b665c;
+  text-transform: uppercase;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid #c9c2b2;
+}
+
+textarea {
+  height: 150px;
+}
+
+button {
+  font-family: inherit;
+  background: transparent;
+  border: 1px solid #2b2b28;
+  padding: 8px 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2b2b28;
+  color: #f4f1ea;
+}
+
+.entry {
+  border-bottom: 1px dashed #c9c2b2;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.entry h2 {
+  margin-bottom: 5px;
+  font-size: 18px;
+}
+
+.entry-date {
+  color: #6b665c;
+  font-size: 12px;
+  margin-top: 0;
+}
