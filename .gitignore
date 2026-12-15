@@ -4,6 +4,7 @@
 !*.md!
 !*.html
 !*.css
+!script.js
 
 .venv/
 .directory
