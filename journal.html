@@ -12,7 +12,7 @@
 
   <hr>
 
-  <form method="post" action="/entries">
+  <form method="post" action="/add_journal">
     <label for="title">Title</label><br>
     <input type="text" id="title" name="title" placeholder="a short title"><br><br>
 
@@ -24,17 +24,18 @@
 
   <hr>
 
-  <div class="entry">
+  <div id="entry">
     <h2>A quiet evening</h2>
     <p class="entry-date">Nov 28, 2026</p>
     <p>This is a sample entry. Your real entries from the database would show up here.</p>
-  </div>
 
-  <div class="entry">
+    <br>
     <h2>First day back</h2>
-    <p class="entry-date">Nov 25, 2026</p>
+    <h4 class="entry-date">Nov 25, 2026</h4>
     <p>Another sample entry, just to show how two entries look stacked.</p>
   </div>
+
+  <script src ="script.js"></script>
 
 </body>
 </html>
