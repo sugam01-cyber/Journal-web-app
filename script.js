@@ -1,12 +1,25 @@
-  fetch("http://127.0.0.1:8000/fetch_journal",{method: "GET"})
-  .then(response =>response.json()) // converts json to js body
-  .then(data => {
-    document.getElementById("entry").innerHTML = data;
+fetch("http://127.0.0.1:8000/fetch_journal")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("entry").innerHTML = data.map(note => {
 
-    data.forEach(note=>{
-    console.log(note[0]);
-    console.log(note[1]);
-    console.log(note[2]);
-    console.log(note[3]);
-  });
+            // Format the date
+            let date = new Date(note[3]);
 
+            let formattedDate = date.toLocaleString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            return `
+                <div>
+                    <h2>${note[1]}</h2>
+                    <p>${formattedDate}</p>
+                    <p>${note[2]}</p>
+                </div>
+            `;
+        }).join("");
+    });
