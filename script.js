@@ -3,7 +3,6 @@ fetch("http://127.0.0.1:8000/fetch_journal")
     .then(data => {
         document.getElementById("entry").innerHTML = data.map(note => {
 
-            // Format the date
             let date = new Date(note[3]);
 
             let formattedDate = date.toLocaleString("en-US", {
@@ -15,10 +14,10 @@ fetch("http://127.0.0.1:8000/fetch_journal")
             });
 
             return `
-                <div>
-                    <h2>${note[1]}</h2>
-                    <p>${formattedDate}</p>
-                    <p>${note[2]}</p>
+                <div class="new_entry">
+                    <h2 class="entry-title">${note[1]}</h2>
+                    <p class="entry-date">${formattedDate}</p>
+                    <p class="entry-content">${note[2]}</p>
                 </div>
             `;
         }).join("");

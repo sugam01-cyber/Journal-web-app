@@ -4,7 +4,7 @@ from database import get_db_connection,init_db, add_journal_entries,fetch_journa
 
 app=FastAPI()
 app.add_middleware(CORSMiddleware,
-                   allow_origins=["http://localhost:63342"],
+                   allow_origins=["http://localhost:63342","http://127.0.0.1:5500"],
                    allow_methods=["GET","POST","PUT","DELETE"],
                    allow_headers=["*"],
                    allow_credentials=True)
