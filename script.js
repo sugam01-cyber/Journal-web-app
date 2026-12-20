@@ -19,6 +19,6 @@ fetch("http://127.0.0.1:8000/fetch_journal")
                     <p class="entry-date">${formattedDate}</p>
                     <p class="entry-content">${note[2]}</p>
                 </div>
-            `;
+            `
         }).join("");
     });
