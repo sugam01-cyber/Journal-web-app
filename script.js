@@ -24,8 +24,6 @@ fetch("http://127.0.0.1:8000/fetch_journal")
     });
 
 function save_entry(){
-    console.log("Sending POST to FastAPI:", "http://127.0.0.1:8000/add_journal");
-    console.log("save button clicked");
     let title=document.getElementById("title").value;
     let content=document.getElementById("body").value;
 
