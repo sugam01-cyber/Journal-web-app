@@ -12,14 +12,14 @@
 
   <hr>
 
-  <form method="post" action="/add_journal">
+  <form id="journal_form">
     <label for="title">Title</label>
     <input type="text" id="title" name="title" placeholder="a short title">
 
     <label for="body">Entry</label>
     <textarea id="body" name="body" placeholder="write something..."></textarea>
 
-    <button type="submit">Save Entry</button>
+    <button type="button" onclick="save_entry()">Save Entry</button>
   </form>
 
   <hr>

@@ -22,3 +22,22 @@ fetch("http://127.0.0.1:8000/fetch_journal")
             `
         }).join("");
     });
+
+function save_entry(){
+    console.log("Sending POST to FastAPI:", "http://127.0.0.1:8000/add_journal");
+    console.log("save button clicked");
+    let title=document.getElementById("title").value;
+    let content=document.getElementById("body").value;
+
+    fetch("http://127.0.0.1:8000/add_journal",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({
+            title:title,
+            content:content
+            
+        })
+
+    })
+    .then(response=>response.json())
+    .then(data=>console.log(data));
+}

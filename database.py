@@ -1,5 +1,10 @@
 
 import psycopg2
+from pydantic import BaseModel
+
+class Entry1(BaseModel):
+    title:str
+    content:str
 
 def get_db_connection():  #initializes connection function to postgres database
     return psycopg2.connect(host="127.0.0.1",port=5432,user="postgres",password="12345",database="first1")
@@ -13,10 +18,10 @@ def init_db(): # creates journal entries table if it wasn't created already
     cur.close()
     conn.close()
 
-def add_journal_entries(title,content): #adds journal entries sent from user
+def add_journal_entries(entry:Entry1): #adds journal entries sent from user
     conn=get_db_connection()
     cur=conn.cursor()
-    cur.execute("INSERT INTO journal_entries (title , content) VALUES(%s,%s);",(title,content))
+    cur.execute("INSERT INTO journal_entries (title , content) VALUES(%s,%s);",(entry.title,entry.content))
     conn.commit()
     cur.close()
     conn.close()
@@ -48,3 +53,11 @@ def specific_journal_entry_fetching(journal_id):# gets selected entries to prese
     cur.close()
     conn.close()
     return specific_data
+
+def delete_all_entries():
+    conn=get_db_connection()
+    cur=conn.cursor()
+    cur.execute("TRUNCATE TABLE journal_entries;")
+    conn.commit()
+    cur.close()
+    conn.close()
