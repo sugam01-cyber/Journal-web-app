@@ -1,27 +1,30 @@
-fetch("http://127.0.0.1:8000/fetch_journal")
-    .then(res => res.json())
-    .then(data => {
-        document.getElementById("entry").innerHTML = data.map(note => {
+function fetching_data_and_showing(){
+    fetch("http://127.0.0.1:8000/fetch_journal")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("entry").innerHTML = data.map(note => {
 
-            let date = new Date(note[3]);
+                let date = new Date(note[3]);
 
-            let formattedDate = date.toLocaleString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-            });
+                let formattedDate = date.toLocaleString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
 
-            return `
-                <div class="new_entry">
-                    <h2 class="entry-title">${note[1]}</h2>
-                    <p class="entry-date">${formattedDate}</p>
-                    <p class="entry-content">${note[2]}</p>
-                </div>
-            `
-        }).join("");
-    });
+                return `
+                    <div class="new_entry">
+                        <h2 class="entry-title">${note[1]}</h2>
+                        <p class="entry-date">${formattedDate}</p>
+                        <p class="entry-content">${note[2]}</p>
+                    </div>
+                `
+            }).join("");
+        });
+}
+
 
 function save_entry(){
     let title=document.getElementById("title").value;
@@ -37,5 +40,12 @@ function save_entry(){
 
     })
     .then(response=>response.json())
-    .then(data=>console.log(data));
-}
+    .then(data=>{
+        console.log(data);
+        fetching_data_and_showing();
+});
+} 
+fetching_data_and_showing();
+
+
+
