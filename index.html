@@ -18,15 +18,28 @@
 
     <label for="body">Entry</label>
     <textarea id="body" name="body" placeholder="write something..."></textarea>
-
-    <button type="button" onclick="save_entry();load_entry();">Save Entry</button>
+    <button type="button" onclick="save_entry()">Save Entry</button>
   </form>
 
   <hr>
 
   <div id="entry"></div>
 
+
+  <div class="modal-backdrop" id="emptyEntryModal" role="dialog" aria-modal="true" aria-labelledby="emptyModalTitle">
+  <div class="modal-card">
+    <div class="modal-icon" aria-hidden="true">✎</div>
+    <h2 class="modal-title" id="emptyModalTitle">Nothing written yet</h2>
+    <p class="modal-copy">Add a title or entry before saving.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary-fill" id="keepWritingBtn">Keep writing</button>
+    </div>
+  </div>
+</div>
+
+
   <script src="script.js"></script>
+    
 
 </body>
 </html>

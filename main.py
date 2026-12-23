@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI,HTTPException
 from  fastapi.middleware.cors import CORSMiddleware
 from database import get_db_connection,init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries
 from pydantic import BaseModel
@@ -18,8 +18,11 @@ init_db() #creates the database table if it's not already
 
 @app.post("/add_journal") # posting to database
 def post_data(entry:Entry):
-    add_journal_entries(entry)
-    return {"message":"Note saved successfully!"}
+    if not entry.title.strip() or not entry.content.strip():
+        raise HTTPException(status_code=404,detail="Title or Content cannot be empty")
+    else :
+        add_journal_entries(entry)
+        return {"message":"Note saved successfully!"}
 
 
 @app.get("/fetch_journal") #fetching all data from database

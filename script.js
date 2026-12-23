@@ -24,11 +24,26 @@ function fetching_data_and_showing(){
             }).join("");
         });
 }
+let modal=document.getElementById("emptyEntryModal");
+
+
+function remove_popup(){  
+    modal.classList.remove("is-open") //this needs a onclick trigger 
+}
 
 
 function save_entry(){
     let title=document.getElementById("title").value;
     let content=document.getElementById("body").value;
+    
+    let button=document.getElementById("keepWritingBtn"); //gets button element
+    button.addEventListener("click",remove_popup); //removing () cuz itll make js immediately execute function without waiting button to be clicked
+    if(title.trim()===""||content.trim()===""){  //frontend input validation
+       // alert("Fields cannot be Empty! ");
+       modal.classList.add("is-open");
+
+        return;
+    }
 
     fetch("http://127.0.0.1:8000/add_journal",{method:"POST",
         headers:{"Content-Type":"application/json"},
@@ -45,6 +60,7 @@ function save_entry(){
         fetching_data_and_showing();
 });
 } 
+
 fetching_data_and_showing();
 
 
