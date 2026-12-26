@@ -45,3 +45,7 @@ def get_journal(journal_id:int):
 def remove_all():
     delete_all_entries()
 
+#@app.post("/registration")
+#def registration_form():
+
+
