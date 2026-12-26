@@ -1,6 +1,6 @@
 from fastapi import FastAPI,HTTPException
 from  fastapi.middleware.cors import CORSMiddleware
-from database import get_db_connection,init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries
+from database import init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries
 from pydantic import BaseModel
 
 class Entry(BaseModel):
