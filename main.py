@@ -2,10 +2,11 @@ from fastapi import FastAPI,HTTPException
 from  fastapi.middleware.cors import CORSMiddleware
 from database import init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries
 from pydantic import BaseModel
+from schemas import reg_format,session_id
 import secrets
 
 
-session_id=secrets.token_urlsafe(32) # add dis in login endpoint not here
+#session_id=secrets.token_urlsafe(32) # add dis in login endpoint not here
 
 class Entry(BaseModel):
     title:str
@@ -53,8 +54,8 @@ def get_journal(journal_id:int):
 def remove_all():
     delete_all_entries()
 
-@app.post("/registration")
-def registration_form(datas:reg_format): # data is expected datas like pass,email,username etc
+#@app.post("/registration")
+#def registration_form(datas:reg_format): # data is expected datas like pass,email,username etc
 
 
 
