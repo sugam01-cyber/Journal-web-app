@@ -37,7 +37,7 @@ function save_entry(){
     let content=document.getElementById("body").value;
     
     let button=document.getElementById("keepWritingBtn"); //gets button element
-    button.addEventListener("click",remove_popup); //removing () cuz itll make js immediately execute function without waiting button to be clicked
+    button.addEventListener("click",remove_popup); //removing () cuz it'll make js immediately execute function without waiting button to be clicked
     if(title.trim()===""||content.trim()===""){  //frontend input validation
        // alert("Fields cannot be Empty! ");
        modal.classList.add("is-open");
@@ -60,6 +60,34 @@ function save_entry(){
         fetching_data_and_showing();
 });
 } 
+function registration(){
+    const username=document.getElementById("body").value;
+    const email=document.getElementById("email").value;
+    const password=document.getElementById("password").value;
+    
+    if (username.trim()===""||email.trim()===""||password.trim()===""){
+        alert ("fields cannot be empty ..."); //later handle more gracefully
+        return;
+    }
+    fetch("http://127.0.0.1:8000/registration",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            email:email,
+            password:password,
+            username:username
+        })
+
+    })
+    
+
+
+
+
+
+
+}
+
+
 
 fetching_data_and_showing();
 

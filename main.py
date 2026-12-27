@@ -1,6 +1,6 @@
 from fastapi import FastAPI,HTTPException
 from  fastapi.middleware.cors import CORSMiddleware
-from database import init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries
+from database import init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries,add_userdetails
 from pydantic import BaseModel
 from schemas import reg_format,session_id
 import secrets
@@ -11,10 +11,6 @@ import secrets
 class Entry(BaseModel):
     title:str
     content:str
-class reg_format(BaseModel):
-    email:str
-    password:str
-    username:str
 
 app=FastAPI()
 app.add_middleware(CORSMiddleware,
@@ -39,7 +35,7 @@ def read_journal():
     data=fetch_journal_entries()
     return data
 
-
+5
 @app.delete("/delete_journal/{journal_id}")# deleting specifics from db
 def delete_entry(journal_id:int):
     delete_journal_entries(journal_id)
@@ -54,8 +50,9 @@ def get_journal(journal_id:int):
 def remove_all():
     delete_all_entries()
 
-#@app.post("/registration")
-#def registration_form(datas:reg_format): # data is expected datas like pass,email,username etc
+@app.post("/registration")
+def registration_form(datas:reg_format): # data is expected datas like pass,email,username etc
+    add_userdetails(datas)
 
 
 

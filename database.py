@@ -71,3 +71,6 @@ def add_userdetails(datas:reg_format):
     conn=get_db_connection()
     cur=conn.cursor()
     cur.execute("INSERT INTO users(user_name,email,password) VALUES(%s, %s, %s);",(datas.username,datas.email,datas.password))
+    conn.commit()
+    cur.close()
+    conn.close()

@@ -1,3 +1,6 @@
+#this is made to prevent import loop
+#contains stuffs db and main both uses
+
 import secrets
 from pydantic import BaseModel
 
