@@ -94,7 +94,7 @@ function login(){
 
     fetch("http://127.0.0.1:8000/login",{method:"POST",
         headers:{"Content-Type":"application/json"},
-        logindatas:JSON.stringify({
+        body:JSON.stringify({
             email:loginemail,
             username:loginusername,
             password:loginpassword
