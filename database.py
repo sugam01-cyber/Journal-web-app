@@ -17,8 +17,8 @@ def init_db(): # creates journal entries table if it wasn't created already
     cur=conn.cursor()
 
     cur.execute("CREATE TABLE IF NOT EXISTS users(id SERIAL PRIMARY KEY ,user_name TEXT,email TEXT,password TEXT);")
-    cur.execute("CREATE TABLE IF NOT EXISTS journal_entries(user_id INTEGER NOT NULL REFERENCES users(user_id),id SERIAL PRIMARY KEY,title VARCHAR(100),content TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);")
-    cur.execute("CREATE TABLE IF NOT EXISTS session_table(session_id TEXT NOT NULL ,user_id INTEGER NOT NULL REFERENCES users(id));")
+    cur.execute("CREATE TABLE IF NOT EXISTS journal_entries(user_id INTEGER  REFERENCES users(user_id),id SERIAL PRIMARY KEY,title VARCHAR(100),content TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);")
+    cur.execute("CREATE TABLE IF NOT EXISTS session_table(session_id TEXT NOT NULL ,user_id INTEGER  REFERENCES users(id));")
     conn.commit()
     cur.close()
     conn.close()
