@@ -78,15 +78,30 @@ function registration(){
         })
 
     })
-    
-
-
-
-
 
 
 }
 
+function login(){
+    const loginusername=document.getElementById("login-username").value;
+    const loginemail=document.getElementById("login-email").value;
+    const loginpassword=document.getElementById("login-password").value;
+
+    if (loginusername.trim()===""||loginemail.trim()===""||loginpassword.trim()===""){
+        alert ("fields cannot be empty..."); //gonna handle more gracefully 
+        return;
+    }
+
+    fetch("http://127.0.0.1:8000/login",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        logindatas:JSON.stringify({
+            email:loginemail,
+            username:loginusername,
+            password:loginpassword
+        })
+    })
+
+}
 
 
 fetching_data_and_showing();

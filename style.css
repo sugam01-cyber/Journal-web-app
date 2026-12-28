@@ -208,3 +208,199 @@ button:hover {
   border-color: #dfb488;
   color: #1c1b1a;
 }
+
+
+/* REGISTRATION PAGE */
+
+body:has(#button) {
+  min-height: 100vh;
+  max-width: none;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body:has(#button) > div {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: #23211f;
+  border: 1px solid #38362f;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+body:has(#button) form {
+  margin: 0;
+}
+
+body:has(#button) label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #d4a373;
+  margin-top: 1.2rem;
+  margin-bottom: 8px;
+}
+
+body:has(#button) input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  background: #1c1b1a;
+  border: 1px solid #38362f;
+  border-radius: 5px;
+  color: #e8e4dc;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body:has(#button) input::placeholder {
+  color: #777166;
+}
+
+body:has(#button) input:focus {
+  border-color: #d4a373;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.1);
+}
+
+body:has(#button) button {
+  width: 100%;
+  margin-top: 1.8rem;
+  padding: 13px;
+  background: #d4a373;
+  border: 1px solid #d4a373;
+  border-radius: 5px;
+  color: #1c1b1a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+body:has(#button) button:hover {
+  background: #dfb488;
+}
+
+@media (max-width: 480px) {
+  body:has(#button) > div {
+    padding: 25px 20px;
+  }
+}
+
+/* LOGIN PAGE *//* LOGIN PAGE */
+
+body:has(#login-submit-button) {
+  min-height: 100vh;
+  max-width: none;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body:has(#login-submit-button) > div {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 35px;
+  background: #23211f;
+  border: 1px solid #38362f;
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Adds a "Welcome Back" title without editing your HTML */
+body:has(#login-submit-button) > div::before {
+  content: "Welcome Back";
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #f2efe6;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+body:has(#login-submit-button) form {
+  margin: 0;
+}
+
+/* Adds a subtle subtitle above the form */
+body:has(#login-submit-button) form::before {
+  content: "Sign in to your account";
+  display: block;
+  font-size: 13px;
+  font-style: italic;
+  color: #8a8578;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid #38362f;
+}
+
+body:has(#login-submit-button) label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #d4a373;
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+  margin-bottom: 8px;
+}
+
+body:has(#login-submit-button) input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 6px;
+  background: #1c1b1a;
+  border: 1px solid #38362f;
+  border-radius: 5px;
+  color: #e8e4dc;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body:has(#login-submit-button) input::placeholder {
+  color: #6b665c;
+}
+
+body:has(#login-submit-button) input:focus {
+  border-color: #d4a373;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.12);
+}
+
+#login-submit-button {
+  width: 100%;
+  margin-top: 2rem;
+  padding: 13px;
+  background: #d4a373;
+  border: 1px solid #d4a373;
+  border-radius: 5px;
+  color: #1c1b1a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+#login-submit-button:hover {
+  background: #dfb488;
+  border-color: #dfb488;
+}
+
+#login-submit-button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  body:has(#login-submit-button) > div {
+    padding: 30px 22px;
+  }
+}

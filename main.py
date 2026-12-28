@@ -56,3 +56,8 @@ def registration_form(datas:reg_format): # data is expected datas like pass,emai
 
 
 
+
+
+@app.post("/login")
+def login_form(login_datas:reg_format):  #user should enter spaces in passwords
+    print("")
