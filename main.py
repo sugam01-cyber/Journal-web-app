@@ -1,12 +1,15 @@
-from fastapi import FastAPI,HTTPException
-from  fastapi.middleware.cors import CORSMiddleware
-from database import init_db, add_journal_entries,fetch_journal_entries,delete_journal_entries,specific_journal_entry_fetching,delete_all_entries,add_userdetails
-from pydantic import BaseModel
-from schemas import reg_format,session_id
 import secrets
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from passlib.context import CryptContext
+from pydantic import BaseModel
+import json
 
+from database import init_db, add_journal_entries, fetch_journal_entries, delete_journal_entries, \
+    specific_journal_entry_fetching, delete_all_entries, add_userdetails
+from schemas import reg_format
 
-#session_id=secrets.token_urlsafe(32) # add dis in login endpoint not here
+session_id=secrets.token_urlsafe(32) # add this in login endpoint not here
 
 class Entry(BaseModel):
     title:str
@@ -35,7 +38,7 @@ def read_journal():
     data=fetch_journal_entries()
     return data
 
-5
+
 @app.delete("/delete_journal/{journal_id}")# deleting specifics from db
 def delete_entry(journal_id:int):
     delete_journal_entries(journal_id)
@@ -52,7 +55,11 @@ def remove_all():
 
 @app.post("/registration")
 def registration_form(datas:reg_format): # data is expected datas like pass,email,username etc
+    hashing_manager=CryptContext(schemes=["bcrypt"])
+    hashed_password=hashing_manager.hash(datas.password)
+    datas.password=hashed_password
     add_userdetails(datas)
+
 
 
 
