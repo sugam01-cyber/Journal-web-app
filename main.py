@@ -1,15 +1,12 @@
-import secrets
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException,Response
 from fastapi.middleware.cors import CORSMiddleware
 from passlib.context import CryptContext
 from pydantic import BaseModel
-import json
-
-from database import init_db, add_journal_entries, fetch_journal_entries, delete_journal_entries, \
-    specific_journal_entry_fetching, delete_all_entries, add_userdetails
+import secrets
+from database import init_db, add_journal_entries, fetch_journal_entries, delete_journal_entries,specific_journal_entry_fetching, delete_all_entries, add_userdetails, get_db_connection
 from schemas import reg_format
 
-session_id=secrets.token_urlsafe(32) # add this in login endpoint not here
+#session_id=secrets.token_urlsafe(32) # add this in login endpoint not here
 
 class Entry(BaseModel):
     title:str
@@ -62,9 +59,51 @@ def registration_form(datas:reg_format): # data is expected datas like pass,emai
 
 
 
-
-
-
 @app.post("/login")
 def login_form(login_datas:reg_format):  #user should enter spaces in passwords
-    add_userdetails(login_datas)
+    l_email=login_datas.email
+    l_password=login_datas.password
+    hashing_manager=CryptContext(schemes=["bcrypt"]) #it's the hashing manager
+    session_id=secrets.token_urlsafe(32)
+    conn=get_db_connection() #initializing the db function for cur and conn stuffs
+    cur=conn.cursor()
+    cur.execute("SELECT email FROM users WHERE email = %s",(l_email,))
+    db_email=cur.fetchone() #fetching the value of above SQL query(none or smth else)
+    #cur.execute("SELECT * FROM users WHERE password=%s",(l_password,))
+    #db_password=cur.fetchone() #fetches result of above SQL query
+
+    #user_email=cur.fetchone()
+    #user_password=cur.execute("SELECT * FROM users WHERE password =%s",(submitted_password,))
+    if db_email is None:
+        return {"message": "Invalid Credentials"}
+
+    else:
+        #cur.execute("SELECT * FROM users WHERE password =%s",(db_password,))
+        #user_password=cur.fetchone()   # we get the value of db password
+        cur.execute("SELECT password FROM users WHERE email=%s",(db_email,))
+        db_password=cur.fetchone()[0]   # this [0] accesses the value inside the tuple ! took 2 hours to figure out
+        if hashing_manager.verify(l_password,db_password):
+            session_id=secrets.token_urlsafe(32)
+            cur.execute("SELECT id FROM users WHERE email=%s",(db_email,))
+            user_id=cur.fetchone()
+            cur.execute("INSERT INTO session_table(user_id,session_id) VALUES (%s,%s);",(user_id,session_id))
+            conn.commit()
+            cur.close()
+            conn.close()
+
+        return {"message":"invalid password"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+

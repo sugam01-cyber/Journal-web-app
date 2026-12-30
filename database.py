@@ -8,7 +8,7 @@ class Entry1(BaseModel):
     content:str
 
 
-def get_db_connection():  #initializes connection function to postgres database
+def get_db_connection():  #initializes connection function to Postgres database
     return psycopg2.connect(host="127.0.0.1",port=5432,user="postgres",password="12345",database="first1")
 
 
@@ -74,3 +74,9 @@ def add_userdetails(datas:reg_format):
     conn.commit()
     cur.close()
     conn.close()
+
+
+def whether_exists(submitted_email):
+    conn=get_db_connection()
+    cur=conn.cursor()
+    cur.execute("SELECT * FROM users WHERE email = submitted_email;")
