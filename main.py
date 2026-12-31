@@ -91,25 +91,32 @@ def login_form(response:Response,login_datas:reg_format,comingcookie_value:Annot
             cur.execute("SELECT id FROM users WHERE email=%s",(db_email,))
             user_id=cur.fetchone()
             cur.execute("INSERT INTO session_table(user_id,session_id) VALUES (%s,%s);",(user_id,session_id))
+            #response.set_cookie(key="coookie", value=session_id, path="/", httponly=True, samesite="lax")  #sets cookie
+            #cur.execute("SELECT user_id FROM users WHERE email=%s ",(db_email,))  #to get email later to check if user_id of this email exists
+            #email_foruserid=cur.fetchone()[0]  # stores that email string cuz of []
+            cur.execute("SELECT session_id FROM session_table WHERE user_id=%s",(user_id,))   # we already  had user_id so we used that
+            checking_sessionid=cur.fetchone()  # conditions of session_id exists or not
             conn.commit()
             cur.close()
             conn.close()
-            response.set_cookie(key="coookie", value=session_id, path="/", httponly=True, samesite="lax")
+            if checking_sessionid is not  None: # if not exists then return
+                return {"message":"Not registered"}
+            # if exists then
+            else:
+                response.set_cookie(key="cookieee",value=session_id,path="/",httponly=True,samesite="lax") #now it sets the cookie hopefully
+                return{"message":"You are registered"}
+
+
+
+
             # it makes cookie and session id every login so now gotta make smth taht checks if theres already one present if not then only make one using conditions ig
             return {"message":"Cookie is set in the browser! "}
 
         return {"message":"invalid password"}
 
-@app.get("/cookie")
-def func(gfg_cookie_key : Annotated[str | None, Cookie()] = None):
-    return {"gfg_cookie": gfg_cookie_key}
-
-
-
-
-
-
-
+# note for tomorrow: login should do:
+                                    #1. validate and then store session_id in database
+                                    #2.set cookie in the browser
 
 
 
