@@ -1,4 +1,5 @@
-from fastapi import FastAPI, HTTPException,Response
+from fastapi import FastAPI, HTTPException,Response,Cookie
+from typing import Annotated
 from fastapi.middleware.cors import CORSMiddleware
 from passlib.context import CryptContext
 from pydantic import BaseModel
@@ -11,6 +12,9 @@ from schemas import reg_format
 class Entry(BaseModel):
     title:str
     content:str
+
+class Cookies(BaseModel):
+    model_config={"extra":"forbid"}
 
 app=FastAPI()
 app.add_middleware(CORSMiddleware,
@@ -60,7 +64,7 @@ def registration_form(datas:reg_format): # data is expected datas like pass,emai
 
 
 @app.post("/login")
-def login_form(login_datas:reg_format):  #user should enter spaces in passwords
+def login_form(response:Response,login_datas:reg_format,comingcookie_value:Annotated[str |None,Cookie()]=None):  #user should enter spaces in passwords
     l_email=login_datas.email
     l_password=login_datas.password
     hashing_manager=CryptContext(schemes=["bcrypt"]) #it's the hashing manager
@@ -90,11 +94,15 @@ def login_form(login_datas:reg_format):  #user should enter spaces in passwords
             conn.commit()
             cur.close()
             conn.close()
+            response.set_cookie(key="coookie", value=session_id, path="/", httponly=True, samesite="lax")
+            # it makes cookie and session id every login so now gotta make smth taht checks if theres already one present if not then only make one using conditions ig
+            return {"message":"Cookie is set in the browser! "}
 
         return {"message":"invalid password"}
 
-
-
+@app.get("/cookie")
+def func(gfg_cookie_key : Annotated[str | None, Cookie()] = None):
+    return {"gfg_cookie": gfg_cookie_key}
 
 
 
